@@ -1,0 +1,15 @@
+type: edu
+custom_name: Welcome to the battlefield!
+files:
+  - name: src/tictactoe/Main.kt
+    visible: true
+    learner_created: false
+  - name: test/TicTacToeTest.java
+    learner_created: false
+feedback_link: https://hyperskill.org/projects/123/stages/654/implement#comment
+status: Solved
+feedback:
+  message: Well done! You've finished the project. Select a new project on <a href="https://hyperskill.org/projects">Hyperskill</a>
+    to continue learning.
+  time: "Fri, 11 Dec 2026 13:57:08 UTC"
+record: -1

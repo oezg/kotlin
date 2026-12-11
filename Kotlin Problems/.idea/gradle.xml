@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
   <component name="GradleSettings">
     <option name="linkedExternalProjectsSettings">
       <GradleProjectSettings>
@@ -10,10 +11,12 @@
           <set>
             <option value="$PROJECT_DIR$" />
             <option value="$PROJECT_DIR$/Topics/For loop and arrays/Counting" />
+            <option value="$PROJECT_DIR$/Topics/For loop and arrays/Find the max" />
             <option value="$PROJECT_DIR$/Topics/For loop and arrays/For loop and arrays" />
             <option value="$PROJECT_DIR$/Topics/For loop and arrays/Individual taxes" />
             <option value="$PROJECT_DIR$/Topics/For loop and arrays/Is it here" />
             <option value="$PROJECT_DIR$/Topics/For loop and arrays/Sum of numbers" />
+            <option value="$PROJECT_DIR$/Topics/For loop and arrays/Triples" />
             <option value="$PROJECT_DIR$/util" />
           </set>
         </option>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Simple_Chat_Bot_(Kotlin).iml" filepath="$PROJECT_DIR$/.idea/modules/Simple_Chat_Bot_(Kotlin).iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Simple Chat Bot (Kotlin)/task/Simple_Chat_Bot_(Kotlin).Simple_Chat_Bot__Kotlin_-task.iml" filepath="$PROJECT_DIR$/.idea/modules/Simple Chat Bot (Kotlin)/task/Simple_Chat_Bot_(Kotlin).Simple_Chat_Bot__Kotlin_-task.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Simple Chat Bot (Kotlin)/task/Simple_Chat_Bot_(Kotlin).Simple_Chat_Bot__Kotlin_-task.main.iml" filepath="$PROJECT_DIR$/.idea/modules/Simple Chat Bot (Kotlin)/task/Simple_Chat_Bot_(Kotlin).Simple_Chat_Bot__Kotlin_-task.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/Simple Chat Bot (Kotlin)/task/Simple_Chat_Bot_(Kotlin).Simple_Chat_Bot__Kotlin_-task.test.iml" filepath="$PROJECT_DIR$/.idea/modules/Simple Chat Bot (Kotlin)/task/Simple_Chat_Bot_(Kotlin).Simple_Chat_Bot__Kotlin_-task.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/util/Simple_Chat_Bot_(Kotlin).util.iml" filepath="$PROJECT_DIR$/.idea/modules/util/Simple_Chat_Bot_(Kotlin).util.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/util/Simple_Chat_Bot_(Kotlin).util.main.iml" filepath="$PROJECT_DIR$/.idea/modules/util/Simple_Chat_Bot_(Kotlin).util.main.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/util/Simple_Chat_Bot_(Kotlin).util.test.iml" filepath="$PROJECT_DIR$/.idea/modules/util/Simple_Chat_Bot_(Kotlin).util.test.iml" />
+    </modules>
+  </component>
+</project>

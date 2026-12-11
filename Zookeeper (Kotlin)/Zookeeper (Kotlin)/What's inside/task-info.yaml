@@ -1,0 +1,11 @@
+type: edu
+custom_name: What's inside?
+files:
+  - name: src/Zookeeper.kt
+    visible: true
+    learner_created: false
+  - name: test/ZookeeperTest.kt
+    learner_created: false
+feedback_link: https://hyperskill.org/projects/196/stages/977/implement#comment
+status: Solved
+record: -1

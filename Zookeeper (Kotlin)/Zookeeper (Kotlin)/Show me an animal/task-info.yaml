@@ -1,0 +1,15 @@
+type: edu
+custom_name: Show me an animal!
+files:
+  - name: src/Zookeeper.kt
+    visible: true
+    learner_created: false
+  - name: test/ZookeeperTest.kt
+    learner_created: false
+feedback_link: https://hyperskill.org/projects/196/stages/976/implement#comment
+status: Solved
+feedback:
+  message: Well done! You've finished the project. Select a new project on <a href="https://hyperskill.org/projects">Hyperskill</a>
+    to continue learning.
+  time: "Fri, 11 Dec 2026 12:05:55 UTC"
+record: -1
