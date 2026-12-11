@@ -1,0 +1,15 @@
+type: remote_edu
+files:
+  - name: src/first_project/Main.kt
+    visible: true
+    learner_created: false
+  - name: test/MyFirstProjectTest.java
+    visible: true
+    learner_created: false
+feedback_link: https://hyperskill.org/projects/501/stages/2941/implement#comment
+check_profile: hyperskill_java
+status: Solved
+feedback:
+  message: <html>Correct solution</html>
+  time: "Thu, 10 Dec 2026 09:28:53 UTC"
+record: -1

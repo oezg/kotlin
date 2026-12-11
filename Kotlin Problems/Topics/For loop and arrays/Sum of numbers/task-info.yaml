@@ -1,0 +1,8 @@
+type: choice
+files:
+  - name: src/Main.kt
+    visible: true
+    learner_created: false
+feedback_link: https://hyperskill.org/learn/step/4658#comment
+status: Solved
+record: -1
