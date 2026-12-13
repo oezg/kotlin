@@ -1,0 +1,29 @@
+type: edu
+files:
+  - name: src/machine/Main.kt
+    visible: true
+    learner_created: false
+  - name: test/CoffeeMachineTest.java
+    learner_created: false
+  - name: src/machine/CoffeeMachine.kt
+    visible: true
+    learner_created: true
+  - name: src/machine/Item.kt
+    visible: true
+    learner_created: true
+  - name: src/machine/CoffeeType.kt
+    visible: true
+    learner_created: true
+  - name: src/machine/Action.kt
+    visible: true
+    learner_created: true
+  - name: src/machine/SellResult.kt
+    visible: true
+    learner_created: true
+feedback_link: https://hyperskill.org/projects/67/stages/364/implement#comment
+status: Solved
+feedback:
+  message: Well done! You've finished the project. Select a new project on <a href="https://hyperskill.org/projects">Hyperskill</a>
+    to continue learning.
+  time: "Sun, 13 Dec 2026 00:34:55 UTC"
+record: -1
