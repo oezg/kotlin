@@ -1,16 +1,49 @@
 package tictactoe
 
-import kotlin.math.abs
-
-typealias Board = List<List<Cell>>
+typealias Board = List<MutableList<Cell>>
 
 fun main() {
-  val grid = getBoard()
+  val grid = emptyBoard()
   putBoard(grid)
-  putAnalysis(grid)
+  val result = loop(grid, Player.X)
+  println(result)
 }
 
-fun getBoard() = readln().chunked(3) { it.map(Cell::of) }
+fun emptyBoard(): Board {
+  return List(3) { MutableList(3) { Empty } }
+}
+
+tailrec fun loop(grid: Board, player: Player): GameResult {
+  val coordinate = getCoordinates(grid)
+  grid.markBoard(coordinate, player)
+  putBoard(grid)
+  return when {
+    grid.wins(player) -> player.wins
+    !grid.hasEmpty() -> GameResult.DRAW
+    else -> loop(grid, if (player == Player.X) Player.O else Player.X)
+  }
+}
+
+tailrec fun getCoordinates(grid: Board): Pair<Int, Int> {
+  val (x, y) = readln().split(Regex("\\s+")).map { it.toIntOrNull() }
+  if (x == null || y == null) {
+    println("You should enter numbers!")
+    return getCoordinates(grid)
+  }
+  if (x !in 1..3 || y !in 1..3) {
+    println("Coordinates should be from 1 to 3!")
+    return getCoordinates(grid)
+  }
+  if (grid[x - 1][y - 1] != Empty) {
+    println("This cell is occupied! Choose another one!")
+    return getCoordinates(grid)
+  }
+  return x - 1 to y - 1
+}
+
+fun Board.markBoard(coordinate: Pair<Int, Int>, player: Player) {
+  this[coordinate.first][coordinate.second] = player
+}
 
 fun putBoard(grid: Board) {
   putDashes(9)
@@ -35,40 +68,17 @@ data object Empty : Cell {
   override val text = ' '
 }
 
-enum class Player(override val text: Char) : Cell {
-  X('X'),
-  O('O'),
+enum class Player(override val text: Char, val wins: GameResult) : Cell {
+  X('X', GameResult.X_WINS),
+  O('O', GameResult.O_WINS),
 }
 
-enum class GameState(private val text: String) {
+enum class GameResult(private val text: String) {
   DRAW("Draw"),
   X_WINS("X wins"),
-  O_WINS("O wins"),
-  INCOMPLETE("Game not finished"),
-  IMPOSSIBLE("Impossible");
-
+  O_WINS("O wins");
   override fun toString() = text
 }
-
-fun putAnalysis(grid: Board) = println(analyze(grid))
-
-fun analyze(grid: Board): GameState {
-  val xCount = grid.count(Player.X)
-  val oCount = grid.count(Player.O)
-  if (abs(xCount - oCount) > 1) return GameState.IMPOSSIBLE
-
-  val xWins = grid.wins(Player.X)
-  val oWins = grid.wins(Player.O)
-  return when {
-    xWins && oWins -> GameState.IMPOSSIBLE
-    xWins -> GameState.X_WINS
-    oWins -> GameState.O_WINS
-    grid.hasEmpty() -> GameState.INCOMPLETE
-    else -> GameState.DRAW
-  }
-}
-
-fun Board.count(player: Player) = sumOf { row -> row.count { it == player } }
 
 fun Board.aRow(player: Player) = any { row -> row.all { it == player } }
 

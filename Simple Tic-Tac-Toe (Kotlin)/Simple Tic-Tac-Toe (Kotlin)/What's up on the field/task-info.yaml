@@ -5,6 +5,7 @@ files:
     visible: true
     learner_created: false
   - name: test/TicTacToeTest.java
+    visible: true
     learner_created: false
 feedback_link: https://hyperskill.org/projects/123/stages/656/implement#comment
 status: Solved
