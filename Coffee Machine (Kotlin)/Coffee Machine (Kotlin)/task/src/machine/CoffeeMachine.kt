@@ -8,37 +8,12 @@ class CoffeeMachine(
   private var money: Int,
 ) {
 
-  operator fun get(item: Item): Int =
-    when (item) {
-      Supply.WATER -> water
-      Supply.MILK -> milk
-      Supply.COFFEE_BEANS -> coffeeBeans
-      Supply.DISPOSABLE_CUPS -> disposableCups
-      Money -> money
-    }
-
-  private fun canSell(coffeeType: CoffeeType): SellResult {
-    return when {
-      water < coffeeType.water -> Missing(Supply.WATER)
-      milk < coffeeType.milk -> Missing(Supply.MILK)
-      coffeeBeans < coffeeType.coffeeBeans -> Missing(Supply.COFFEE_BEANS)
-      disposableCups == 0 -> Missing(Supply.DISPOSABLE_CUPS)
-      else -> Sold
-    }
+  init {
+    require(reserves.values.all { it >= 0 })
   }
 
-  fun sell(coffeeType: CoffeeType): SellResult {
-    val result = canSell(coffeeType)
-    if (result is Missing) return result
-
-    water -= coffeeType.water
-    milk -= coffeeType.milk
-    coffeeBeans -= coffeeType.coffeeBeans
-    disposableCups--
-    money += coffeeType.cost
-
-    return result
-  }
+  val reserves: Reserve
+    get() = (Supply.entries + Money).associateWith { get(it) }
 
   fun fill(supply: Supply, amount: Int) {
     require(amount >= 0)
@@ -51,13 +26,41 @@ class CoffeeMachine(
     }
   }
 
+  operator fun get(item: Item): Int =
+    when (item) {
+      Supply.WATER -> water
+      Supply.MILK -> milk
+      Supply.COFFEE_BEANS -> coffeeBeans
+      Supply.DISPOSABLE_CUPS -> disposableCups
+      Money -> money
+    }
+
+  private fun canSell(coffee: Coffee): SellResult {
+    return when {
+      water < coffee.water -> Missing(Supply.WATER)
+      milk < coffee.milk -> Missing(Supply.MILK)
+      coffeeBeans < coffee.coffeeBeans -> Missing(Supply.COFFEE_BEANS)
+      disposableCups == 0 -> Missing(Supply.DISPOSABLE_CUPS)
+      else -> Sold
+    }
+  }
+
+  fun sell(coffee: Coffee): SellResult {
+    val result = canSell(coffee)
+    if (result is Missing) return result
+
+    water -= coffee.water
+    milk -= coffee.milk
+    coffeeBeans -= coffee.coffeeBeans
+    disposableCups--
+    money += coffee.cost
+
+    return result
+  }
+
   fun take(): Int {
     val temp = money
     money = 0
     return temp
-  }
-
-  override fun toString(): String {
-    return (Supply.entries + Money).joinToString("\n") { it.display(get(it)) }
   }
 }
