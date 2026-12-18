@@ -3,6 +3,19 @@ package machine
 class MachineController(private val machine: CoffeeMachine) {
   private var state: MachineState = MachineState.Off
 
+  fun handle(input: String): Response =
+    when (val current = state) {
+      MachineState.Action -> act(Action.entries.find { it.name.lowercase() == input })
+      MachineState.Coffee -> coffeeMenu(parseCoffeeOption(input))
+      is MachineState.Filling -> fill(current.supply, input.toIntOrNull())
+      MachineState.Off -> error("Machine is turned off")
+    }
+
+  fun turnOn(): Response {
+    require(state == MachineState.Off)
+    return transitionTo(MachineState.Action)
+  }
+
   private fun respond(result: ActionResult? = null): Response {
     val prompt =
       when (val current = state) {
@@ -14,18 +27,10 @@ class MachineController(private val machine: CoffeeMachine) {
     return Response(result, prompt)
   }
 
-  fun turnOn(): Response {
-    require(state == MachineState.Off)
-    return transitionTo(MachineState.Action)
+  private fun transitionTo(newState: MachineState, result: ActionResult? = null): Response {
+    state = newState
+    return respond(result)
   }
-
-  fun handle(input: String): Response =
-    when (val current = state) {
-      MachineState.Action -> act(Action.entries.find { it.name.lowercase() == input })
-      MachineState.Coffee -> coffeeMenu(parseCoffeeOption(input))
-      is MachineState.Filling -> fill(current.supply, input.toIntOrNull())
-      MachineState.Off -> error("Machine is turned off")
-    }
 
   private fun fill(supply: Supply, amount: Int?): Response {
     if (amount == null || amount < 0) return invalid("Amount must be non-negative integer")
@@ -64,11 +69,6 @@ class MachineController(private val machine: CoffeeMachine) {
       Action.TAKE -> respond(ActionResult.GaveMoney(amount = machine.take()))
       null -> invalid("Action must be one of buy, fill, take, remaining or exit")
     }
-
-  private fun transitionTo(newState: MachineState, result: ActionResult? = null): Response {
-    state = newState
-    return respond(result)
-  }
 
   private fun parseCoffeeOption(input: String): CoffeeOption? =
     when (input) {
