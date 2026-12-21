@@ -7,14 +7,14 @@ class Cipher private constructor(private val blocks: List<UnaryBlock>) {
   fun toBinaryString() = blocks.joinToString("") { it.toBinaryString() }
 
   companion object {
-    private val unaryPattern = Regex("0+|1+")
+    private val binaryRun = Regex("0+|1+")
     private val nonBinary = Regex("[^01]")
 
     fun fromBinaryString(binary: String): Cipher? {
       if (binary.isEmpty() || binary.contains(nonBinary)) return null
 
       val blocks =
-        unaryPattern.findAll(binary).map { UnaryBlock.fromBinaryString(it.value) }.toList()
+        binaryRun.findAll(binary).map { UnaryBlock.fromBinaryString(it.value) }.toList()
       return Cipher(blocks)
     }
 
