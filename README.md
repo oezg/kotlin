@@ -1,41 +1,34 @@
 # Kotlin Projects
 
-A collection of hands-on Kotlin exercises and small projects from **Hyperskill by JetBrains Academy**. I use them to practice Kotlin and revisit software design fundamentals, from basic control flow to domain modeling and application architecture.
+A collection of hands-on Kotlin exercises and projects from **Hyperskill by JetBrains Academy**.
 
-## Projects
+I use this repository to deepen my understanding of Kotlin, explore software design principles, and experiment with different approaches to writing clean, maintainable code.
 
-Projects are grouped by the difficulty levels used in this repository.
+## Focus
 
-### Easy
+Beyond completing the exercises, I use these projects to practice and refine:
 
-| Project | Focus |
-| --- | --- |
-| **Coffee Machine** | Console application with MVC separation, encapsulated machine state, typed results, and explicit interaction-state transitions. |
-| **Simple Tic-Tac-Toe** | Game-state modeling, sealed interfaces, win-condition logic, and board analysis. |
-| **Simple Chat Bot** | Console interaction, branching, loops, and input handling. |
-| **Zookeeper** | Basic console output and control flow. |
-| **My First Project with Kotlin** | Introductory calculations, including income and pricing. |
-| **Kotlin Problems** | Short exercises on arrays, loops, and related fundamentals. |
+- **Kotlin fundamentals:** Language features, collections, null safety, and idiomatic Kotlin.
+- **Object-oriented design:** Encapsulation, abstraction, cohesion, and separation of concerns.
+- **Domain modeling:** Representing application state, business rules, and operation outcomes explicitly.
+- **Clean code:** Readability, meaningful naming, and avoiding unnecessary complexity.
+- **Software architecture:** Exploring different ways to organize responsibilities and dependencies.
 
-### Medium
+I aim to keep implementations simple while applying sound design principles where they add value.
 
-| Project | Focus |
-| --- | --- |
-| **Chuck Norris Cipher Encoder** | Text encoding and decoding using a zero-based representation. |
+## Repository Structure
 
-## Design highlights
+Projects are organized into directories based on their difficulty levels:
 
-**Coffee Machine** is an exercise in separating responsibilities:
+- **Easy:** Introductory exercises and smaller applications.
+- **Medium:** Projects involving more advanced concepts and implementation challenges.
 
-- The **model** owns resources and business rules.
-- The **controller** handles input, workflow, and state transitions.
-- The **console view** formats prompts and results without directly changing the model.
-- Sealed interfaces represent interaction states, prompts, and operation outcomes.
+Individual projects may include their own README files with descriptions, implementation details, and design decisions.
 
-**Simple Tic-Tac-Toe** explores domain modeling and API design through typed game states, composable win-condition predicates, and immutable board analysis.
+## Repository Notes
 
-## Repository notes
+This repository primarily contains **Kotlin source files**, rather than IDE settings, build outputs, or complete Gradle project configurations.
 
-This repository intentionally contains **Kotlin source files**, rather than IDE settings, build outputs, or full Gradle project configurations. It is primarily a collection of solutions for reading and reviewing, not a set of standalone, ready-to-build applications.
+It serves as a collection of learning exercises and implementations for reading and reviewing, rather than a set of standalone, ready-to-build applications.
 
-The difficulty folders reflect the exercise organization, not a claim about the complexity of every implementation.
+The difficulty categories follow the repository's organization and do not necessarily reflect the complexity of individual implementations.
