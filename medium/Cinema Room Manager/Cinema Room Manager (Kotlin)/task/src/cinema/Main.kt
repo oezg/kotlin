@@ -1,5 +1,8 @@
 package cinema
 
 fun main() {
-    ConsoleUI().run()
+    val ui = ConsoleUI()
+    val (rows, cols) = ui.setup()
+    val room = Room(rows, cols)
+    ui.run(room)
 }
