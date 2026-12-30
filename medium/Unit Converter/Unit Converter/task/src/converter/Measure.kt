@@ -1,31 +1,33 @@
 package converter
 
-enum class Measure(
-  private val metersPerUnit: Double,
-  private val singular: String,
-  private val plural: String,
-  private val abbrev: String,
-) {
-  METER(1.0, "meter", "meters", "m"),
-  KILOMETER(1000.0, "kilometer", "kilometers", "km"),
-  CENTIMETER(0.01, "centimeter", "centimeters", "cm"),
-  MILLIMETER(0.001, "millimeter", "millimeters", "mm"),
-  MILE(1609.35, "mile", "miles", "mi"),
-  YARD(0.9144, "yard", "yards", "yd"),
-  FOOT(0.3048, "foot", "feet", "ft"),
-  INCH(0.0254, "inch", "inches", "in");
+sealed interface Measure {
+  val factor: Double
+  val singular: String
+  val plural: String
+  val abbreviation: String
 
-  fun toMeters(amount: Double) = amount * metersPerUnit
+  fun matches(input: String) = input == abbreviation || input == singular || input == plural
 
-  private fun matches(input: String) = input == abbrev || input == singular || input == plural
-
-  fun displayName(amount: Double) = if (amount == 1.0) singular else plural
+  private fun display(amount: Double) = "$amount ${if (amount == 1.0) singular else plural}"
 
   companion object {
 
-    fun fromString(input: String): Measure? {
+    private fun fromString(input: String): Measure? {
       val normalized = input.trim().lowercase()
-      return entries.firstOrNull { it.matches(normalized) }
+      return Length.entries.find { it.matches(normalized) }
+        ?: Weight.entries.find { it.matches(normalized) }
+    }
+
+    fun convert(amount: Double, source: String, target: String): ConversionResult {
+      val a = fromString(source)
+      val b = fromString(target)
+      val compatible = a is Length && b is Length || a is Weight && b is Weight
+      return if (compatible) {
+        val converted = amount * a.factor / b.factor
+        ConversionResult.Success(a.display(amount), b.display(converted))
+      } else {
+        ConversionResult.Failure(a?.plural, b?.plural)
+      }
     }
   }
 }

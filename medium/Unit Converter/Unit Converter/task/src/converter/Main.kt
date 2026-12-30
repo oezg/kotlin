@@ -1,14 +1,21 @@
 package converter
 
 fun main() {
-  print("Enter a number and a measure of length: ")
-  val (n, unit) = readln().split(' ', limit = 2)
-  val measure = Measure.fromString(unit)
-  val output = measure?.let { formatConversion(n.toDouble(), it) }
-  println(output ?: "Wrong input. Unknown unit $unit")
+  run()
 }
 
-private fun formatConversion(amount: Double, measure: Measure): String {
-  val meters = measure.toMeters(amount)
-  return "$amount ${measure.displayName(amount)} is $meters ${Measure.METER.displayName(meters)}"
+private tailrec fun run() {
+  print("Enter what you want to convert (or exit): ")
+  val input = readln()
+  if (input == "exit") return
+  val (n, source, _, target) = input.split(' ', limit = 4)
+  val output =
+    when (val result = Measure.convert(n.toDouble(), source, target)) {
+      is ConversionResult.Success -> "${result.input} is ${result.outcome}"
+      is ConversionResult.Failure ->
+        "Conversion from ${result.source ?: "???"} to ${result.target ?: "???"} is impossible"
+    }
+  println(output)
+  println()
+  run()
 }
