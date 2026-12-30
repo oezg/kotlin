@@ -1,7 +1,7 @@
 package converter
 
 enum class Length(
-  override val factor: Double,
+  val factor: Double,
   override val singular: String,
   override val plural: String,
   override val abbreviation: String,
@@ -13,5 +13,5 @@ enum class Length(
   MILE(1609.35, "mile", "miles", "mi"),
   YARD(0.9144, "yard", "yards", "yd"),
   FOOT(0.3048, "foot", "feet", "ft"),
-  INCH(0.0254, "inch", "inches", "in"),
+  INCH(0.0254, "inch", "inches", "in");
 }

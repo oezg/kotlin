@@ -12,8 +12,9 @@ private tailrec fun run() {
   val output =
     when (val result = Measure.convert(n.toDouble(), source, target)) {
       is ConversionResult.Success -> "${result.input} is ${result.outcome}"
-      is ConversionResult.Failure ->
+      is ConversionResult.Incompatible ->
         "Conversion from ${result.source ?: "???"} to ${result.target ?: "???"} is impossible"
+      is ConversionResult.InvalidAmount -> "${result.measure} shouldn't be negative"
     }
   println(output)
   println()
